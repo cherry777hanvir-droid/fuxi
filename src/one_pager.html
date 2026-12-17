@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>期末作战卡 · 2026秋</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #e9e2d6;
+    font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+    color: #1f1b16;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm;
+    height: 297mm;
+    margin: 0 auto;
+    padding: 11mm 12mm 9mm;
+    background:
+      radial-gradient(circle at 92% 4%, rgba(184, 59, 45, .09), transparent 28%),
+      radial-gradient(circle at 4% 96%, rgba(31, 111, 120, .08), transparent 30%),
+      #f7f2e8;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(0deg, rgba(31,27,22,.022) 0, rgba(31,27,22,.022) 1px, transparent 1px, transparent 5px);
+    pointer-events: none;
+  }
+  header { position: relative; display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #1f1b16; padding-bottom: 5mm; }
+  .eyebrow { font-size: 8.5pt; letter-spacing: .16em; color: #6b5b4b; margin-bottom: 1.6mm; }
+  h1 { font-family: "Noto Serif SC", "Songti SC", "STSong", serif; font-size: 30pt; line-height: 1; margin: 0; letter-spacing: .05em; font-weight: 900; }
+  .header-right { text-align: right; font-size: 8.8pt; line-height: 1.7; color: #4d4034; }
+  .header-right strong { color: #b83b2d; font-size: 10pt; }
+  .tagline { margin: 3.4mm 0 0; font-family: "Noto Serif SC", "Songti SC", serif; font-size: 11.5pt; color: #b83b2d; letter-spacing: .04em; }
+  .strip { display: flex; gap: 3mm; margin: 4mm 0 4.5mm; }
+  .phase { flex: 1; background: #fffdf8; border: 1px solid #d8cdbd; border-top: 3px solid #1f1b16; padding: 2.6mm 3mm; }
+  .phase:nth-child(1) { border-top-color: #b23a5a; }
+  .phase:nth-child(2) { border-top-color: #1f6f78; }
+  .phase:nth-child(3) { border-top-color: #b83b2d; }
+  .phase .p-date { font-size: 7.4pt; color: #7a6a58; letter-spacing: .04em; }
+  .phase .p-title { font-size: 9.3pt; font-weight: 700; margin-top: 1mm; }
+  .phase .p-desc { font-size: 7.6pt; color: #5b4d3f; margin-top: 1mm; line-height: 1.45; }
+  .main { display: grid; grid-template-columns: 1.08fr .92fr; gap: 6mm; flex: 1; min-height: 0; }
+  section h2 { font-family: "Noto Serif SC", "Songti SC", serif; font-size: 12pt; margin: 0 0 2.4mm; padding-bottom: 1.2mm; border-bottom: 1px solid #cfc2b0; letter-spacing: .06em; }
+  .exams { display: flex; flex-direction: column; gap: 1.6mm; }
+  .exam { display: grid; grid-template-columns: 18mm 1fr 15mm; gap: 2mm; align-items: center; background: #fffdf8; border: 1px solid #dfd4c4; padding: 2.1mm 2.4mm; }
+  .exam .date { font-size: 8.4pt; font-weight: 700; line-height: 1.25; }
+  .exam .date small { display: block; font-weight: 400; font-size: 7.2pt; color: #7a6a58; margin-top: .4mm; }
+  .exam .name { font-size: 8.8pt; font-weight: 700; line-height: 1.3; }
+  .exam .meta { font-size: 7.2pt; color: #6b5b4b; line-height: 1.35; margin-top: .4mm; }
+  .exam .target { text-align: right; font-family: "Noto Serif SC", "Songti SC", serif; font-size: 10pt; font-weight: 700; color: #b83b2d; }
+  .exam .target small { display: block; font-family: "Noto Sans SC", sans-serif; font-size: 6.5pt; color: #7a6a58; font-weight: 400; letter-spacing: .05em; }
+  .exam.hot { border-left: 3px solid #b83b2d; }
+  .exam.hot .name::after { content: " · 4 学分"; color: #b83b2d; font-size: 7pt; }
+  .rules { margin-top: 4mm; }
+  .rule { display: flex; gap: 2.4mm; margin-bottom: 1.8mm; }
+  .rule .n { width: 5.6mm; height: 5.6mm; border-radius: 50%; background: #1f1b16; color: #f7f2e8; font-size: 7.5pt; display: flex; align-items: center; justify-content: center; flex: none; font-family: "Noto Serif SC", serif; }
+  .rule .t { font-size: 8.4pt; font-weight: 700; line-height: 1.35; }
+  .rule .d { font-size: 7.3pt; color: #5b4d3f; line-height: 1.45; margin-top: .4mm; }
+  .side { display: flex; flex-direction: column; gap: 4mm; }
+  .today { background: #1f1b16; color: #f7f2e8; padding: 3.6mm 4mm; }
+  .today h2 { color: #f7f2e8; border-bottom-color: rgba(247,242,232,.25); }
+  .today .line { display: flex; align-items: baseline; gap: 2mm; border-bottom: 1px dashed rgba(247,242,232,.32); padding: 2.5mm 0 1.8mm; }
+  .today .box { width: 3.3mm; height: 3.3mm; border: 1.2px solid #e9c9a8; flex: none; position: relative; top: .4mm; }
+  .today .num { font-family: "Noto Serif SC", serif; color: #e9c9a8; font-size: 11pt; width: 4.5mm; }
+  .today .line .txt { font-size: 7.6pt; color: #cfc4b5; flex: 1; }
+  .today .ensure { margin-top: 3mm; font-size: 7.3pt; line-height: 1.55; color: #cfc4b5; }
+  .today .ensure b { color: #e9c9a8; }
+  .box-card { background: #fffdf8; border: 1px solid #d8cdbd; padding: 3.2mm 3.6mm; }
+  .box-card h2 { font-size: 10.5pt; margin-bottom: 2mm; }
+  .box-card p, .box-card li { font-size: 7.4pt; line-height: 1.55; color: #4d4034; margin: 0 0 1.2mm; }
+  .box-card ul { padding-left: 3.8mm; margin: 0; }
+  .box-card li::marker { color: #b83b2d; }
+  .english { border-left: 3px solid #2b5fa8; background: #f1f5fb; }
+  .english h2 { color: #2b5fa8; }
+  .english b { color: #2b5fa8; }
+  .pe-dots { display: flex; gap: 1.8mm; align-items: center; margin-top: 2mm; }
+  .pe-dots span { width: 4.2mm; height: 4.2mm; border-radius: 50%; border: 1.2px solid #7a8b3a; display: inline-flex; align-items: center; justify-content: center; font-size: 5.5pt; color: #7a8b3a; }
+  .pe-label { font-size: 7.2pt; color: #5b4d3f; margin-top: 1.2mm; }
+  .urgent { border: 1.5px solid #b83b2d; background: #fbf0ec; }
+  .urgent h2 { color: #b83b2d; }
+  .urgent b { color: #b83b2d; }
+  footer { margin-top: 4mm; padding-top: 2.6mm; border-top: 1px solid #cfc2b0; display: flex; justify-content: space-between; align-items: baseline; font-size: 7.4pt; color: #6b5b4b; }
+  footer .quote { font-family: "Noto Serif SC", "Songti SC", serif; font-size: 9.4pt; color: #1f1b16; letter-spacing: .04em; }
+  @media print {
+    body { background: #fff; }
+    .page { margin: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <div class="eyebrow">2026 秋 · 机械 2507 · 12.17 — 1.13</div>
+      <h1>期末作战卡</h1>
+      <div class="tagline">每天只做三件事 · 状态差就保底 · 大表周日看</div>
+    </div>
+    <div class="header-right">
+      目标：<strong>总评 90+ 满绩</strong><br>
+      4 学分课冲 93+ · 国奖看“分数×学分”<br>
+      <span style="color:#7a6a58">当前 3.88 / 4.00 · 专业 3/66</span>
+    </div>
+  </header>
+
+  <div class="strip">
+    <div class="phase">
+      <div class="p-date">第 1 阶段 · 12/18—12/27</div>
+      <div class="p-title">先拿毛概</div>
+      <div class="p-desc">毛概每天推进；理论力学/工程材料/概率论搭骨架；英语先确认提交要求。</div>
+    </div>
+    <div class="phase">
+      <div class="p-date">第 2 阶段 · 12/28—1/6</div>
+      <div class="p-title">工程材料优先</div>
+      <div class="p-desc">两套真题；理论力学/概率论不断线；习概启动；化学跟课 + 课后 20 分钟。</div>
+    </div>
+    <div class="phase">
+      <div class="p-date">第 3 阶段 · 1/7—1/13</div>
+      <div class="p-title">收尾四门</div>
+      <div class="p-desc">习概 → 化学 → 理论力学/概率论 → 英语；只回错题、公式、模板。</div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div>
+      <section class="exams">
+        <h2>考试时间轴</h2>
+        <div class="exam">
+          <div class="date">12.27<small>周日 19:00</small></div>
+          <div><div class="name">毛概</div><div class="meta">3 学分 · 二教 416 · 2 小时</div></div>
+          <div class="target">90–92<small>目标</small></div>
+        </div>
+        <div class="exam hot">
+          <div class="date">01.06<small>周三 19:00</small></div>
+          <div><div class="name">工程材料</div><div class="meta">二教 116 · 2 小时 · 两套真题</div></div>
+          <div class="target">92–95<small>目标</small></div>
+        </div>
+        <div class="exam">
+          <div class="date">01.09<small>周六 14:00</small></div>
+          <div><div class="name">习概</div><div class="meta">3 学分 · 二教 223 · 平时分已满</div></div>
+          <div class="target">90–93<small>总评</small></div>
+        </div>
+        <div class="exam">
+          <div class="date">01.11<small>周一 15:00</small></div>
+          <div><div class="name">工科普通化学</div><div class="meta">2 学分 · 二教 117 · 跟课 + 课后题</div></div>
+          <div class="target">90–93<small>目标</small></div>
+        </div>
+        <div class="exam hot">
+          <div class="date">01.12<small>周二 09:00</small></div>
+          <div><div class="name">理论力学</div><div class="meta">二教 118 · 2 小时 · 只做题</div></div>
+          <div class="target">90–93<small>目标</small></div>
+        </div>
+        <div class="exam">
+          <div class="date">01.12<small>周二 15:00</small></div>
+          <div><div class="name">概率论与数理统计 B</div><div class="meta">3 学分 · 二教 218 · 统计别漏</div></div>
+          <div class="target">90–93<small>目标</small></div>
+        </div>
+        <div class="exam">
+          <div class="date">01.13<small>周三 15:00</small></div>
+          <div><div class="name">学术英语</div><div class="meta">2 学分 · 二教 117 · AR / synthesis / abstract</div></div>
+          <div class="target">90–92<small>目标</small></div>
+        </div>
+      </section>
+
+      <section class="rules">
+        <h2>只记六条</h2>
+        <div class="rule"><div class="n">1</div><div><div class="t">一天最多三件事</div><div class="d">先做第一主攻；第 2/3 件可顺延。做完就赢，不追加。</div></div></div>
+        <div class="rule"><div class="n">2</div><div><div class="t">到点只要求坐下 10 分钟</div><div class="d">09:00 / 14:30 / 19:00；先翻开第一页，想停就停。</div></div></div>
+        <div class="rule"><div class="n">3</div><div><div class="t">只按输出验收</div><div class="d">每块写 3 行：会了什么 / 还不会 / 明天先做。不记时长。</div></div></div>
+        <div class="rule"><div class="n">4</div><div><div class="t">允许烂一天，烂两天也能重启</div><div class="d">保底 20 分钟；漏了不补账；连续两天没做，第三天只做保底。</div></div></div>
+        <div class="rule"><div class="n">5</div><div><div class="t">每周只调一次计划</div><div class="d">周日 20:00 花 10 分钟；只改一处。</div></div></div>
+        <div class="rule"><div class="n">6</div><div><div class="t">手机离开身体</div><div class="d">放包里/另一个房间；固定地点；桌面只留当前一科。</div></div></div>
+      </section>
+    </div>
+
+    <div class="side">
+      <section class="today">
+        <h2>今天三件事</h2>
+        <div class="line"><span class="box"></span><span class="num">1</span><span class="txt">主攻：______________________</span></div>
+        <div class="line"><span class="box"></span><span class="num">2</span><span class="txt">次攻：______________________</span></div>
+        <div class="line"><span class="box"></span><span class="num">3</span><span class="txt">轻任务：____________________</span></div>
+        <div class="ensure"><b>保底（状态差只做这个）：</b>______________________________<br>做了这个，今天也算不断线。</div>
+      </section>
+
+      <section class="box-card urgent">
+        <h2>如果今天崩了</h2>
+        <p><b>只做 20 分钟保底 → 不补账 → 明天回来。</b>不要做“补偿计划”，不要因为昨天没学而惩罚今天。</p>
+        <p>连续两天没动：第三天只做保底，然后按原表走。你不是从零开始，你只是断了几天。</p>
+      </section>
+
+      <section class="box-card english">
+        <h2>英语：先问 5 件事</h2>
+        <ul>
+          <li>AR 40% 里的 <b>10%</b> 是什么？<b>2%×15</b> 是不是 Treenity（智慧树）15 次任务？</li>
+          <li>3 篇文章从哪拿？synthesis/abstract 字数、结构？financial support 是题目还是要求？</li>
+          <li>现场汇报：<b>下次课哪天</b>？限时几分钟？是否每人上台？</li>
+          <li><b>“周二 12 + name”</b>：12 号、12 点、还是 1—2 节？交什么、怎么命名？</li>
+          <li>如果下周二 12 点前要交：<b>立刻把英语升为第一优先</b>，其他科降到保底。</li>
+        </ul>
+      </section>
+
+      <section class="box-card">
+        <h2>体育 6 学时 · 1/5 前 / 实训别拖</h2>
+        <div class="pe-dots">
+          <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+        </div>
+        <div class="pe-label">12/19 · 12/20 · 12/22 · 12/29 · 1/1 · 1/3</div>
+        <p style="margin-top:2mm">1/3 前做完 6/6；1/4—1/5 只作补卡。网球课是课内，不算课余打卡（除非老师允许抵扣）。</p>
+        <p>工程实训（二）如还有报告：占用一个自由夜 1—2 小时先收尾；这是 2 学分的隐形满绩分。</p>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <div class="quote">计划不是审判书，是默认选项。</div>
+    <div>完整每日安排：看板“今天” · 手册 · 日历</div>
+  </footer>
+</div>
+</body>
+</html>
